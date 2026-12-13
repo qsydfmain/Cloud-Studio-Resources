@@ -19,11 +19,9 @@ jobs:
           java-version: '21'
       - name: Use isolated Gradle home
         run: echo "GRADLE_USER_HOME=$RUNNER_TEMP/cloud-studio-gradle-home" >> "$GITHUB_ENV"
-      - name: Install SDK packages using runner SDK
+      - name: Bootstrap SDK manager and install SDK packages
         shell: bash
-        run: |
-          set -euo pipefail
-          sdkmanager "platforms;android-36" "build-tools;36.0.0"
+        run: bash android/3.2.1/scripts/install-android.sh 36 36.0.0
       - name: Install official Gradle
         shell: bash
         run: |
