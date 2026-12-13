@@ -1,0 +1,25 @@
+name: Portable binary transfer probe
+on:
+  push:
+    paths:
+      - '.github/workflows/portable-transfer-probe.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  transfer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Create deterministic public test payload
+        shell: bash
+        run: |
+          mkdir -p probe
+          python3 -c 'from pathlib import Path; Path("probe/transfer-test.bin").write_bytes(bytes(range(256))*4096)'
+          (cd probe && sha256sum transfer-test.bin > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: portable-transfer-probe
+          path: probe/
+          retention-days: 7
+          if-no-files-found: error
