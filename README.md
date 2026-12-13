@@ -1,8 +1,14 @@
+# Cloud Studio Resources
+
+## Aktuell: Cloud Studio Portable 3.2.1 – Android-Reparatur
+
+[Android 3.2.1: Originalskripte, Build-Konfiguration und Anleitung](android/3.2.1/README.md). Die neue Baseline verwendet API 36, Build Tools 36.0.0, Java 21, Gradle 9.6.0 und AGP 9.4.0. Der frühere Release 1.0 bleibt unverändert. Keine privaten SDK-/Cache-Archive erneut veröffentlichen. Der unten dokumentierte ältere Android-Weg ist historisch.
+
 # -Studio-Resources
 
 ## Cloud Studio – Ressourcenrelease 1.0
 
-Die sechs ZIPs unter [Release 1.0](https://github.com/qsydfmain/-Studio-Resources/releases/tag/1.0) sind eigenständige Transportarchive, keine zusammenzufügenden ZIP-Segmente. Sie enthalten 25 Originaldateien (2.710.746.611 Bytes). Die vollständige Soundbibliothek besteht aus 13 inneren ZIPs.
+Die sechs ZIPs unter [Release 1.0](https://github.com/qsydfmain/Cloud-Studio-Resources/releases/tag/1.0) sind eigenständige Transportarchive, keine zusammenzufügenden ZIP-Segmente. Sie enthalten 25 Originaldateien (2.710.746.611 Bytes). Die vollständige Soundbibliothek besteht aus 13 inneren ZIPs.
 
 ### Automatischer Start für Cloud Studio
 
