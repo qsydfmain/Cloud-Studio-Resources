@@ -21,7 +21,7 @@ if kind=="sound05":
  entry=next(x for x in m["packages"] if x["name"]==name)
  assert entry["public_download_allowed"] is True and entry["sha256"]==expected and entry["url"]==url
 if kind=="blender":
- source="https://download.blender.org/release/Blender4.5/blender-4.5.16.tar.xz"
+ source="https://download.blender.org/source/blender-4.5.16.tar.xz"
  subprocess.run(["curl","--fail","--location","--head","--proto","=https","--proto-redir","=https","--max-time","60",source],check=True)
  curl("https://download.blender.org/release/Blender4.5/blender-4.5.16.sha256",work/"official.sha256")
  assert any(line.split()[-1].lstrip("*")==name and line.split()[0].lower()==expected for line in (work/"official.sha256").read_text().splitlines() if len(line.split())==2),"Official Blender hash mismatch"
