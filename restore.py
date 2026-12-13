@@ -27,13 +27,27 @@ def verify_package(path, package):
 
 
 def download_package(manifest, package, directory):
-    if not shutil.which("gh"):
-        raise RuntimeError("GitHub CLI (gh) is unavailable. Use an authorized download or local archive.")
+    # The old mixed release is retained as a backup map. Never distribute SDK
+    # archives or personal plugin metadata without the corresponding rights.
+    if not package.get("public_download_allowed", False):
+        raise RuntimeError("Mixed backup package is not cleared for public download. Use official upstream or authorized local backup.")
+    import urllib.request
+    url = package["url"]
+    expected_url = "https://github.com/" + manifest["repository"] + "/releases/download/" + manifest["tag"] + "/" + package["name"]
+    if url != expected_url:
+        raise ValueError("Unexpected release URL")
     with tempfile.TemporaryDirectory(dir=directory) as tmp:
-        subprocess.run(["gh", "release", "download", manifest["tag"],
-                        "--repo", manifest["repository"], "--pattern", package["name"],
-                        "--dir", tmp], check=True)
         path = Path(tmp) / package["name"]
+        request = urllib.request.Request(url, headers={"User-Agent": "Cloud-Studio/3.2"})
+        total = 0
+        with urllib.request.urlopen(request, timeout=30) as response, path.open("wb") as out:
+            if not response.url.startswith("https://"):
+                raise ValueError("Non-HTTPS redirect")
+            for chunk in iter(lambda: response.read(1024 * 1024), b""):
+                total += len(chunk)
+                if total > package["size"]:
+                    raise ValueError("Package exceeds pinned size")
+                out.write(chunk)
         verify_package(path, package)
         os.replace(path, directory / package["name"])
 
@@ -51,6 +65,8 @@ def restore(args):
         for name, package in sorted(mapping.items()):
             print(f"{name}: {package}")
         return
+    if args.download and not args.only:
+        raise ValueError("Select exact resources with --only for network downloads")
     selected = set(args.only or mapping)
     if selected - mapping.keys():
         raise ValueError("Unknown resources: " + ", ".join(sorted(selected - mapping.keys())))
@@ -67,7 +83,7 @@ def restore(args):
         path = directory / package["name"]
         if not path.exists():
             if not args.download:
-                raise FileNotFoundError(f"Missing package: {path}. Provide it or use authorized --download.")
+                raise FileNotFoundError(f"Missing package: {path}. Provide it or use --download for a cleared public package.")
             download_package(manifest, package, directory)
         verify_package(path, package)
         with zipfile.ZipFile(path) as z:
@@ -118,7 +134,7 @@ if __name__ == "__main__":
     parser.add_argument("--archives", default=".", help="Directory holding the six release ZIPs")
     parser.add_argument("--out", default="restored-resources", help="Output directory")
     parser.add_argument("--only", nargs="+", help="Exact resource filenames to restore")
-    parser.add_argument("--download", action="store_true", help="Fetch missing packages using already authorized gh")
+    parser.add_argument("--download", action="store_true", help="Fetch only public-download-cleared packages via HTTPS")
     parser.add_argument("--verify-only", action="store_true", help="Verify without extracting")
     parser.add_argument("--list", action="store_true", help="Show the resource-to-package mapping")
     try:
