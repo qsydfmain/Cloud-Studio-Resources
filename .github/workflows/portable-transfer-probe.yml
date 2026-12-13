@@ -15,11 +15,12 @@ jobs:
         shell: bash
         run: |
           mkdir -p probe
-          python3 -c 'from pathlib import Path; Path("probe/transfer-test.bin").write_bytes(bytes(range(256))*4096)'
+          python3 -c 'from pathlib import Path; Path("probe/transfer-test.bin").write_bytes(__import__("random").Random(321).randbytes(64*1024*1024))'
           (cd probe && sha256sum transfer-test.bin > SHA256SUMS.txt)
       - uses: actions/upload-artifact@v4
         with:
-          name: portable-transfer-probe
+          name: portable-transfer-probe-64mib
           path: probe/
           retention-days: 7
+          compression-level: 0
           if-no-files-found: error
