@@ -50,3 +50,18 @@ jobs:
             "$bt/zipalign" -c -P 16 4 "$apk"
             "$bt/aapt2" dump badging "$apk" | grep -F "package: name='com.cloudworkbench.smoke.$module'"
           done
+      - name: Prepare verified APK artifacts
+        working-directory: android/3.2.1/smoke-project-api36-agp94
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p export
+          cp phone/build/outputs/apk/debug/phone-debug.apk export/
+          cp watch/build/outputs/apk/debug/watch-debug.apk export/
+          (cd export && sha256sum *.apk > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: portable-android-smoke-apks
+          path: android/3.2.1/smoke-project-api36-agp94/export/
+          retention-days: 7
+          if-no-files-found: error
