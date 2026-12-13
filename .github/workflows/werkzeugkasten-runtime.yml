@@ -1,0 +1,155 @@
+name: Werkzeugkasten runtime bundles
+on:
+  push:
+    paths:
+      - '.github/workflows/werkzeugkasten-runtime.yml'
+      - 'portable/runtime/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        kind: [blender, gradle, sound05]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch, check and test official or authorized original archive
+        run: python3 portable/runtime/package_runtime.py "${{ matrix.kind }}"
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('runtime-bundle/part-00/SHA256SUMS.txt') != '' }}
+        with:
+          name: wk-runtime-${{ matrix.kind }}-part-00
+          path: runtime-bundle/part-00/
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('runtime-bundle/part-01/SHA256SUMS.txt') != '' }}
+        with:
+          name: wk-runtime-${{ matrix.kind }}-part-01
+          path: runtime-bundle/part-01/
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('runtime-bundle/part-02/SHA256SUMS.txt') != '' }}
+        with:
+          name: wk-runtime-${{ matrix.kind }}-part-02
+          path: runtime-bundle/part-02/
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('runtime-bundle/part-03/SHA256SUMS.txt') != '' }}
+        with:
+          name: wk-runtime-${{ matrix.kind }}-part-03
+          path: runtime-bundle/part-03/
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('runtime-bundle/part-04/SHA256SUMS.txt') != '' }}
+        with:
+          name: wk-runtime-${{ matrix.kind }}-part-04
+          path: runtime-bundle/part-04/
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('runtime-bundle/part-05/SHA256SUMS.txt') != '' }}
+        with:
+          name: wk-runtime-${{ matrix.kind }}-part-05
+          path: runtime-bundle/part-05/
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('runtime-bundle/part-06/SHA256SUMS.txt') != '' }}
+        with:
+          name: wk-runtime-${{ matrix.kind }}-part-06
+          path: runtime-bundle/part-06/
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('runtime-bundle/part-07/SHA256SUMS.txt') != '' }}
+        with:
+          name: wk-runtime-${{ matrix.kind }}-part-07
+          path: runtime-bundle/part-07/
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('runtime-bundle/part-08/SHA256SUMS.txt') != '' }}
+        with:
+          name: wk-runtime-${{ matrix.kind }}-part-08
+          path: runtime-bundle/part-08/
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('runtime-bundle/part-09/SHA256SUMS.txt') != '' }}
+        with:
+          name: wk-runtime-${{ matrix.kind }}-part-09
+          path: runtime-bundle/part-09/
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('runtime-bundle/part-10/SHA256SUMS.txt') != '' }}
+        with:
+          name: wk-runtime-${{ matrix.kind }}-part-10
+          path: runtime-bundle/part-10/
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('runtime-bundle/part-11/SHA256SUMS.txt') != '' }}
+        with:
+          name: wk-runtime-${{ matrix.kind }}-part-11
+          path: runtime-bundle/part-11/
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('runtime-bundle/part-12/SHA256SUMS.txt') != '' }}
+        with:
+          name: wk-runtime-${{ matrix.kind }}-part-12
+          path: runtime-bundle/part-12/
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('runtime-bundle/part-13/SHA256SUMS.txt') != '' }}
+        with:
+          name: wk-runtime-${{ matrix.kind }}-part-13
+          path: runtime-bundle/part-13/
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('runtime-bundle/part-14/SHA256SUMS.txt') != '' }}
+        with:
+          name: wk-runtime-${{ matrix.kind }}-part-14
+          path: runtime-bundle/part-14/
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('runtime-bundle/part-15/SHA256SUMS.txt') != '' }}
+        with:
+          name: wk-runtime-${{ matrix.kind }}-part-15
+          path: runtime-bundle/part-15/
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wk-runtime-${{ matrix.kind }}-index
+          path: runtime-bundle/index/
+          retention-days: 7
+          if-no-files-found: error
